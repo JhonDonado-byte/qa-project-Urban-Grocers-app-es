@@ -10,11 +10,10 @@ def get_kit_body(name):
 def get_new_user_token():
     response = sender_stand_request.post_new_user(data.user_body)
 
-    print("STATUS:", response.status_code)
-    print("RESPONSE:", response.text)
-    print("RESPONSE:", response.json())
-
-    return response.json()["authToken"]
+    assert response.status_code == 201, f'User creation returned {response.status_code}'
+    token = response.json().get('authToken')
+    assert token, 'Missing authToken in user creation response'
+    return token
 
 def positive_assert(kit_body):
     auth_token = get_new_user_token()
@@ -24,6 +23,7 @@ def positive_assert(kit_body):
         auth_token
     )
     assert response.status_code == 201
+    assert response.json()['name'] == kit_body['name']
 
 def negative_assert_code_400(kit_body):
         auth_token = get_new_user_token()
