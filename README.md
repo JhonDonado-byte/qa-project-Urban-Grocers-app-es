@@ -38,3 +38,6 @@ python -m pytest create_kit_name_kit_test.py -v
 La suite existe en el repositorio; no se ha ejecutado durante esta revisión. Los códigos de la tabla son resultados esperados, no observados. Antes de publicar, revisar los datos de configuración y retirar los mensajes de depuración que imprimen respuestas de autenticación.
 
 [LinkedIn](https://www.linkedin.com/in/jhondonado/)
+
+## Configuración actualizada
+Configurar `URBAN_GROCERS_URL` con la URL base del servidor de laboratorio activo antes de ejecutar las pruebas. En PowerShell: `$env:URBAN_GROCERS_URL = 'https://servidor-del-laboratorio'`. Instalar con `python -m pip install -r requirements.txt` y ejecutar `python -m pytest -v`. Se eliminaron impresiones de respuestas de autenticación y se añadieron tiempos de espera. Cambios revisados estáticamente; no se han reejecutado las pruebas.
